@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blockchain Explorer</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <h1>🧱 Blockchain Explorer</h1>
+
+    <!-- Mining Form -->
+    <h2>⛏️ Mine a New Block:</h2>
+    <form action="/mine" method="POST">
+        <input type="text" name="user" placeholder="Enter User Name" required>
+        <input type="number" name="amount" placeholder="Enter Amount" required>
+        <button type="submit">Mine Block</button>
+    </form>
+
+    <!-- Show Blockchain -->
+    <h2>📜 Blockchain:</h2>
+    <div class="blockchain">
+        <% blocks.forEach(block => { %>
+            <div class="block">
+                <p><strong>Index:</strong> <%= block.index %></p>
+                <p><strong>Timestamp:</strong> <%= block.timestamp %></p>
+                
+                <% if (typeof block.data === "object") { %>
+                    <p><strong>User:</strong> <%= block.data.user %></p>
+                    <p><strong>Amount:</strong> $<%= block.data.amount %></p>
+                <% } else { %>
+                    <p><strong>Data:</strong> <%= block.data %></p>
+                <% } %>
+
+                <p><strong>AI Prediction:</strong> 
+                    <% if (block.successPrediction === 1) { %>
+                        ✅ Likely Successful
+                    <% } else if (block.successPrediction === 0) { %>
+                        ❌ Likely to Fail
+                    <% } else { %>
+                        ⚠️ AI Prediction Unavailable
+                    <% } %>
+                </p>
+
+                <p><strong>Hash:</strong> <%= block.hash %></p>
+                <p><strong>Previous Hash:</strong> <%= block.previousHash %></p>
+                <p><strong>Nonce:</strong> <%= block.nonce %></p>
+            </div>
+        <% }); %>
+    </div>
+</body>
+</html>
